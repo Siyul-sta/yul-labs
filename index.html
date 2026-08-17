@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="YUL Labs creates digital tools for better student workflows. Student OS is an Obsidian-based productivity system for university students." />
+  <title>YUL Labs — Student OS</title>
+  <style>
+    :root{
+      --bg:#0b0d12;
+      --panel:#121621;
+      --panel-2:#171c29;
+      --text:#f5f7fb;
+      --muted:#aab2c0;
+      --line:#252c3a;
+      --accent:#8b7cff;
+      --accent-2:#b2a9ff;
+      --max:1080px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(139,124,255,.15), transparent 34%),
+        radial-gradient(circle at 85% 18%, rgba(139,124,255,.09), transparent 28%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(calc(100% - 40px),var(--max));margin:0 auto}
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:26px 0;
+    }
+    .brand{
+      font-weight:800;
+      letter-spacing:.06em;
+      font-size:1.02rem;
+    }
+    .nav{
+      color:var(--muted);
+      font-size:.95rem;
+    }
+    .hero{
+      min-height:70vh;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      padding:70px 0 90px;
+    }
+    .eyebrow{
+      display:inline-block;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      color:var(--accent-2);
+      padding:7px 12px;
+      border-radius:999px;
+      font-size:.84rem;
+      margin-bottom:22px;
+    }
+    h1{
+      font-size:clamp(3rem,8vw,6.4rem);
+      line-height:.96;
+      margin:0;
+      letter-spacing:-.055em;
+    }
+    .hero p{
+      max-width:700px;
+      margin:28px auto 0;
+      color:var(--muted);
+      font-size:clamp(1.05rem,2vw,1.28rem);
+    }
+    .cta-row{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top:34px;
+    }
+    .btn{
+      padding:13px 18px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      font-weight:700;
+      transition:.2s ease;
+    }
+    .btn.primary{
+      background:var(--accent);
+      border-color:var(--accent);
+      color:white;
+    }
+    .btn.secondary{background:rgba(255,255,255,.035)}
+    .btn:hover{transform:translateY(-1px)}
+    section{padding:84px 0}
+    .section-head{
+      max-width:720px;
+      margin-bottom:32px;
+    }
+    .section-head h2{
+      margin:0 0 12px;
+      font-size:clamp(2rem,5vw,3.25rem);
+      letter-spacing:-.035em;
+    }
+    .section-head p{margin:0;color:var(--muted)}
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px;
+    }
+    .card{
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,var(--panel),var(--panel-2));
+      border-radius:18px;
+      padding:24px;
+      min-height:190px;
+    }
+    .card .num{
+      color:var(--accent-2);
+      font-size:.85rem;
+      font-weight:800;
+      margin-bottom:34px;
+    }
+    .card h3{margin:0 0 8px;font-size:1.14rem}
+    .card p{margin:0;color:var(--muted);font-size:.96rem}
+    .product{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .product-main,.product-side{
+      border:1px solid var(--line);
+      background:var(--panel);
+      border-radius:22px;
+      padding:30px;
+    }
+    .product-main h3{
+      font-size:clamp(2rem,4vw,3rem);
+      margin:0 0 12px;
+      letter-spacing:-.035em;
+    }
+    .product-main p{color:var(--muted);max-width:650px}
+    .pill-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+    .pill{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.035);
+      color:#dce1eb;
+      border-radius:999px;
+      padding:8px 11px;
+      font-size:.87rem;
+    }
+    .product-side{
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+    .product-side .label{color:var(--muted);font-size:.88rem}
+    .product-side .status{
+      font-size:2rem;
+      font-weight:800;
+      margin-top:8px;
+    }
+    .small{color:var(--muted);font-size:.92rem}
+    footer{
+      border-top:1px solid var(--line);
+      padding:32px 0 44px;
+      color:var(--muted);
+      font-size:.9rem;
+      display:flex;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+    @media(max-width:760px){
+      .grid{grid-template-columns:1fr}
+      .product{grid-template-columns:1fr}
+      .nav{display:none}
+      section{padding:64px 0}
+      .hero{padding-top:50px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">YUL LABS</div>
+      <div class="nav">Digital tools for better student workflows.</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Independent digital product studio</div>
+          <h1>Build a better<br />student workflow.</h1>
+          <p>
+            YUL Labs creates focused digital tools that help university students
+            organize study, projects, daily work, and campus activities with less friction.
+          </p>
+          <div class="cta-row">
+            <a class="btn primary" href="#student-os">Explore Student OS</a>
+            <a class="btn secondary" href="#about">About YUL Labs</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="section-head">
+          <h2>One system. Less scattered work.</h2>
+          <p>
+            Our products are designed around practical student workflows rather than
+            generic productivity dashboards.
+          </p>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <div class="num">01</div>
+            <h3>Study</h3>
+            <p>Organize courses, concepts, problem solving, and reviews in one structure.</p>
+          </div>
+          <div class="card">
+            <div class="num">02</div>
+            <h3>Execution</h3>
+            <p>Track tasks, deadlines, and projects with clear active and archive states.</p>
+          </div>
+          <div class="card">
+            <div class="num">03</div>
+            <h3>Reflection</h3>
+            <p>Use daily notes and activity records to turn busy semesters into reusable knowledge.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="student-os">
+        <div class="section-head">
+          <h2>Student OS</h2>
+          <p>An Obsidian-based productivity system for university students.</p>
+        </div>
+
+        <div class="product">
+          <div class="product-main">
+            <h3>Your academic life, organized.</h3>
+            <p>
+              Student OS is a downloadable Obsidian vault built to manage courses,
+              tasks, projects, daily notes, and extracurricular activities from one place.
+              It uses Obsidian core features such as Properties, Bases, Templates, and Daily Notes.
+            </p>
+            <div class="pill-row">
+              <span class="pill">Courses</span>
+              <span class="pill">Tasks</span>
+              <span class="pill">Projects</span>
+              <span class="pill">Daily Notes</span>
+              <span class="pill">Activities</span>
+              <span class="pill">Archives</span>
+            </div>
+          </div>
+
+          <div class="product-side">
+            <div>
+              <div class="label">Product format</div>
+              <div class="status">Digital ZIP</div>
+              <div class="small">Designed for Obsidian.</div>
+            </div>
+            <div>
+              <div class="label">Availability</div>
+              <div class="status">Coming soon</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 YUL Labs</span>
+      <span>Student OS · Digital productivity tools</span>
+    </footer>
+  </div>
+</body>
+</html>
